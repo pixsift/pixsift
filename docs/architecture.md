@@ -22,11 +22,27 @@ The Core library runs inside each worker process. Adding workers requires no cha
 
 ## Proposed ownership boundaries
 
-These paths describe the planned repository layout. They are independent work areas inside one repository.
+Two repositories have independent dependency locks, CI pipelines and releases. The proposed frontend repository is **pixsift/web**. All other paths below belong to **pixsift/pixsift**.
+
+```mermaid
+flowchart TD
+ subgraph Backend["pixsift/pixsift"]
+ C[Core library] --> W[Worker build]
+ S[OpenAPI and fixtures] --> A[API contract tests]
+ S --> V[Versioned contract bundle]
+ end
+ subgraph Frontend["pixsift/web"]
+ P[Pinned contract snapshot] --> M[Mock browser tests]
+ P --> T[TypeScript client]
+ T --> B[Web build]
+ end
+ V -->|Explicit upgrade PR| P
+ B -->|HTTP and SSE| A2[Running API]
+```
 
 | Owner | Path | Responsibility | Independent check |
 |---|---|---|---|
-| Frontend | apps/web/ | React, TypeScript, Vite, query cache, accessible controls, virtualized thumbnails, plots and SSE client | Mock the HTTP adapter and event stream in browser tests |
+| Frontend | pixsift/web · src/ | React, TypeScript, Vite, query cache, accessible controls, virtualized thumbnails, plots and SSE client | Mock the HTTP adapter and event stream in browser tests |
 | Core | packages/core/ | Python, NumPy and OpenCV calculations, recipe validation, tag evidence and deterministic transforms | Run array tests with no web framework, filesystem fixtures or network |
 | Platform | services/api/ | FastAPI, dataset membership, signed uploads, SQL queries, frozen selections, job control and events | Exercise HTTP against a fake worker |
 | Platform | services/worker/ | Decode, orient, call Core, encode, verify, persist and retry | Run a known fixture through a temporary object store |
@@ -77,7 +93,7 @@ Index measured fields by dataset, value and image ID. Filter numeric thresholds 
 
 ## Deployment and scaling
 
-Start one Compose host with a web build served by Nginx, FastAPI, PostgreSQL, Redis, MinIO and one Celery worker with a single execution slot. Keep database and broker internal. Disable proxy buffering for progress streams. Configure storage CORS for the exact web origin. Bind the unauthenticated demo to localhost. Remote or public use needs access control and workspace isolation first.
+Build the web image in pixsift/web and pin its published tag in the deployment configuration. The platform must start without a frontend checkout. Start one Compose host with a web build served by Nginx, FastAPI, PostgreSQL, Redis, MinIO and one Celery worker with a single execution slot. Keep database and broker internal. Disable proxy buffering for progress streams. Configure storage CORS for the exact web origin. Bind the unauthenticated demo to localhost. Remote or public use needs access control and workspace isolation first.
 
 A 3840 × 2160 RGB array uses 23.7 MiB before intermediate buffers. Measure peak resident memory with the largest admitted image and recipe. Cap slots by available worker memory divided by measured peak per slot, rounded down with headroom. Also limit native image-library threads to avoid CPU oversubscription. Reject work that cannot fit one slot.
 
