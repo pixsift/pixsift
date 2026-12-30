@@ -3,6 +3,11 @@
 **Planning baseline · One-week university release**  
 Pixsift helps reviewers find images by measurement, inspect why each matched and export processed copies. These pages describe intended behavior and supersede the earlier desktop design. They do not claim a working deployment or measured throughput.
 
+## Repository map
+
+- **pixsift/pixsift** owns the Python Core, API, workers, infrastructure, canonical contracts and system design.
+- **pixsift/web** is the proposed separate repository for the React application, browser tests, mock adapter and web build. It can run without a sibling checkout.
+
 ## Start here
 
 | Question | Read |
