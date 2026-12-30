@@ -2,9 +2,9 @@
 
 [Overview](README.md) · [Acceptance cases](requirements.md)
 
-Track M3 in the proposed pixsift/web repository and M1, M2, M4, M5 and M6 in pixsift/pixsift. Link dependent work across repositories using full issue URLs. GitHub milestones are repository-specific.
+Create M1, M2, M4, M5 and M6 in pixsift/pixsift. M3 groups the web work for planning only. Create W1–W4 in [pixsift/web](https://github.com/pixsift/web) using the [frontend plan](https://github.com/pixsift/web/blob/64f55f1590e06ed544e74883a54d44d4974ebb81/docs/milestones.md). W1–W3 cover the mock workflow. W4 joins M5 and M6 for integration and release. Link dependent work across repositories using full issue URLs. GitHub milestones are repository-specific.
 
-Copy each heading and its first paragraph into GitHub. The schedule assumes parallel contributors. M2, M3 and M4 can begin together once M1 examples agree. Milestone numbers identify work areas rather than a serial queue.
+Skip M3 when creating milestones. Copy each remaining milestone heading and its first paragraph into GitHub. The schedule assumes parallel contributors. M2, M3 and M4 can begin together once M1 examples agree. Milestone numbers identify work areas rather than a serial queue.
 
 ```mermaid
 flowchart TD
@@ -29,7 +29,7 @@ Build a standalone Python library for measurement, explainable tags, crop, resiz
 
 **Days 1–4 · Core.** Cover FR02, FR03, FR06 and N01. Demonstrate the constant-input guard, threshold equality and unchanged source arrays.
 
-## M3 — Web review workspace
+## M3 — Web review workspace (reference only)
 
 Build the React workflow in the independent pixsift/web repository against pinned mock responses. Deliver a standalone install, browser tests, CI and a deployable web build. Support upload, dataset counts, filtering across pages, tag evidence, selection, preview, progress, comparison and export controls. Demonstrate empty, error and cancellation states without running Python.
 
