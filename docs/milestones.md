@@ -2,6 +2,8 @@
 
 [Overview](README.md) · [Acceptance cases](requirements.md)
 
+Track M3 in the proposed pixsift/web repository and M1, M2, M4, M5 and M6 in pixsift/pixsift. Link dependent work across repositories using full issue URLs. GitHub milestones are repository-specific.
+
 Copy each heading and its first paragraph into GitHub. The schedule assumes parallel contributors. M2, M3 and M4 can begin together once M1 examples agree. Milestone numbers identify work areas rather than a serial queue.
 
 ```mermaid
@@ -29,7 +31,7 @@ Build a standalone Python library for measurement, explainable tags, crop, resiz
 
 ## M3 — Web review workspace
 
-Build the React workflow against mock responses. Support upload, dataset counts, filtering across pages, tag evidence, selection, preview, progress, comparison and export controls. Demonstrate empty, error and cancellation states without running Python.
+Build the React workflow in the independent pixsift/web repository against pinned mock responses. Deliver a standalone install, browser tests, CI and a deployable web build. Support upload, dataset counts, filtering across pages, tag evidence, selection, preview, progress, comparison and export controls. Demonstrate empty, error and cancellation states without running Python.
 
 **Days 1–4 · Frontend.** Cover FR01–FR10 at the UI boundary and N07. Keep the transport adapter replaceable.
 
@@ -41,7 +43,7 @@ Deliver the FastAPI catalog, verified uploads, immutable selections, queued jobs
 
 ## M5 — End-to-end workflow
 
-Connect the web adapter and real processing library to the platform. Run a mixed dataset from upload through selection, preview, batch processing, comparison and CSV download. Verify that excluded images and originals remain unchanged.
+Deploy a tagged web build from pixsift/web against a compatible API and worker build from pixsift/pixsift. Run a mixed dataset from upload through selection, preview, batch processing, comparison and CSV download. Verify that excluded images and originals remain unchanged.
 
 **Days 5–6 · All teams.** Run S1–S4 with real storage. Confirm metadata-only export, distinct same-name inputs, replay safety and full-resolution preview parity.
 
