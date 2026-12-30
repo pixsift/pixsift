@@ -6,7 +6,7 @@ Pixsift helps reviewers find images by measurement, inspect why each matched and
 ## Repository map
 
 - **pixsift/pixsift** owns the Python Core, API, workers, infrastructure, canonical contracts and system design.
-- **pixsift/web** is the proposed separate repository for the React application, browser tests, mock adapter and web build. It can run without a sibling checkout.
+- [pixsift/web](https://github.com/pixsift/web) is the independent repository for the React application, browser tests, mock adapter and web build. It can run without a sibling checkout.
 
 ## Start here
 

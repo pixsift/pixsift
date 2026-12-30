@@ -22,7 +22,7 @@ The Core library runs inside each worker process. Adding workers requires no cha
 
 ## Proposed ownership boundaries
 
-Two repositories have independent dependency locks, CI pipelines and releases. The proposed frontend repository is **pixsift/web**. All other paths below belong to **pixsift/pixsift**.
+Two repositories have independent dependency locks, CI pipelines and releases. The frontend repository is [pixsift/web](https://github.com/pixsift/web). All other paths below belong to **pixsift/pixsift**.
 
 ```mermaid
 flowchart TD
