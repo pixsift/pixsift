@@ -4,6 +4,13 @@
 
 This is the proposed v1 agreement. Before connecting services, turn the examples into shared fixtures and a checked OpenAPI description. Use changes to the contract as the review point between teams. Add optional fields compatibly and version breaking changes.
 
+## Cross-repository handoff
+
+1. Platform maintains the canonical OpenAPI document, SSE schema and fixtures under contracts/ in pixsift/pixsift. Publish them together as a versioned release asset.
+2. Frontend pins a snapshot and its source version in pixsift/web. Commit generated TypeScript types and mock fixtures there. Local setup and CI use that snapshot without cloning the backend or fetching a moving branch.
+3. Upgrade through a frontend pull request. Validate fixtures, regenerate types, run browser tests and check the live adapter against the matching API. Configure the API origin at runtime. Keep credentials out of the web build.
+4. For breaking changes, deploy the new API alongside the old one, upgrade the web client and retire the old route after verification. Record both build versions in the demo runbook.
+
 ## Core boundary
 
 | Function | Input | Output |
